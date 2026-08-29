@@ -342,6 +342,22 @@
       flex-shrink: 0;
     }
     
+    .fuel-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #FFED4E;
+      color: #000;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      margin-left: 6px;
+    }
+    
     .session-pace {
       font-size: 12px;
       color: #ffffff;
@@ -609,7 +625,7 @@
           dates: 'Sat 5 – Fri 11 Sep',
           sessions: [
             { day: 'Sat 5 Sep', title: 'Easy Run', pace: '6:45/km', distance: '6–7km' },
-            { day: 'Sun 6 Sep', title: 'Long Run', pace: '6:05/km', distance: '14–15km' },
+            { day: 'Sun 6 Sep', title: 'Long Run: 14–15km', pace: '6:05/km', distance: '14–15km', hasFuel: true },
             { day: 'Mon 7 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km' },
             { day: 'Tue 8 Sep', title: 'Rest Day', pace: 'Recovery', distance: 'Recovery is key! 10,000 steps optional.', isRestDay: true },
             { day: 'Wed 9 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km' },
@@ -622,11 +638,11 @@
           dates: 'Sat 12 – Fri 18 Sep',
           sessions: [
             { day: 'Sat 12 Sep', title: 'Easy Run', pace: '6:45/km', distance: '5–6km' },
-            { day: 'Sun 13 Sep', title: 'Long Run', pace: '6:00/km', distance: '16km' },
+            { day: 'Sun 13 Sep', title: 'Long Run: 21.1km (Full Race Distance)', pace: '6:10/km', distance: '21.1km – FULL RACE DISTANCE', hasFuel: true },
             { day: 'Mon 14 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km' },
             { day: 'Tue 15 Sep', title: 'Rest Day', pace: 'Recovery', distance: 'Recovery is key! 10,000 steps optional.', isRestDay: true },
             { day: 'Wed 16 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km' },
-            { day: 'Thu 17 Sep', title: 'Race Pace: 3x5min', pace: '5:41/km', distance: '~9.5km' },
+            { day: 'Thu 17 Sep', title: 'Easy Run', pace: '6:45/km', distance: '3km' },
             { day: 'Fri 18 Sep', title: 'Rest Day', pace: 'Recovery', distance: 'Recovery is key! 10,000 steps optional.', isRestDay: true }
           ]
         },
@@ -635,7 +651,7 @@
           dates: 'Sat 19 – Fri 25 Sep',
           sessions: [
             { day: 'Sat 19 Sep', title: 'Easy Run', pace: '6:45/km', distance: '4–5km' },
-            { day: 'Sun 20 Sep', title: 'Long Run', pace: '6:05/km', distance: '14km' },
+            { day: 'Sun 20 Sep', title: 'Long Run: 14km', pace: '6:05/km', distance: '14km', hasFuel: true },
             { day: 'Mon 21 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km' },
             { day: 'Tue 22 Sep', title: 'Rest Day', pace: 'Recovery', distance: 'Recovery is key! 10,000 steps optional.', isRestDay: true },
             { day: 'Wed 23 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km' },
@@ -654,7 +670,7 @@
             { day: 'Wed 30 Sep', title: 'Sharpener: 3x2min', pace: '5:41/km', distance: '~6km' },
             { day: 'Thu 1 Oct', title: 'Easy Run', pace: '6:45/km', distance: '3km' },
             { day: 'Sat 3 Oct', title: 'Rest Day', pace: 'Recovery', distance: 'Recovery is key! 10,000 steps optional.', isRestDay: true },
-            { day: 'Sun 4 Oct', title: '🏃 RACE DAY', pace: 'Sub-2:00 goal', distance: '21.1km' }
+            { day: 'Sun 4 Oct', title: '🏃 RACE DAY', pace: 'Sub-2:00 goal', distance: '21.1km', hasFuel: true }
           ]
         }
       ]
@@ -800,10 +816,55 @@
           '<span class="session-detail-label">Main distance</span> @ steady easy pace (see pace/distance above)',
           '<span class="session-detail-label">5min easy cool-down</span> @ 6:45/km'
         ],
+        'Long Run: 14–15km': [
+          '<span class="session-detail-label">5min easy warm-up</span> @ 6:45/km',
+          '<span class="session-detail-label">Main distance</span> @ 6:05/km',
+          '<span class="session-detail-label">5min easy cool-down</span> @ 6:45/km',
+          '<hr style="margin: 8px 0; border: none; border-top: 1px solid #555;">',
+          '<span class="session-detail-label">⛽ Fuelling Plan (optional practice)</span>',
+          'Hydration: 150–200ml water every 15–20min',
+          'Fuel: <span class="session-detail-label">1 gel at km 7–8</span> (if desired)'
+        ],
+        'Long Run: 14km': [
+          '<span class="session-detail-label">5min easy warm-up</span> @ 6:45/km',
+          '<span class="session-detail-label">Main distance</span> @ 6:05/km (confidence builder)',
+          '<span class="session-detail-label">5min easy cool-down</span> @ 6:45/km',
+          '<hr style="margin: 8px 0; border: none; border-top: 1px solid #555;">',
+          '<span class="session-detail-label">⛽ Fuelling Plan (optional – you\'ve done 21.1km!)</span>',
+          'Hydration: Water as needed',
+          'Fuel: Optional 1 gel if you need it – this distance is manageable without'
+        ],
+        'Long Run: 21.1km (Full Race Distance)': [
+          '<span class="session-detail-label">5min easy warm-up</span> @ 6:45/km',
+          '<span class="session-detail-label">Main distance</span> @ 6:10/km (LEARNING RUN – focus on fueling & pacing)',
+          '<span class="session-detail-label">5min easy cool-down</span> @ 6:45/km',
+          '<hr style="margin: 8px 0; border: none; border-top: 1px solid #555;">',
+          '<span class="session-detail-label">⛽ Fuelling Plan (CRITICAL – test this!)</span>',
+          '<span class="session-detail-label">Hydration:</span> Drink 150–200ml water every 15–20min (1–1.5L total)',
+          '<span class="session-detail-label">Fuel:</span>',
+          '• Gel at km 5 (20 min in) – 20–25g carbs',
+          '• Gel at km 10 (35 min in) – 20–25g carbs',
+          '• Gel at km 15 (50 min in) – 20–25g carbs',
+          'Drink water after each gel. Pre-run: eat toast/banana 2–3 hours before.'
+        ],
         'Easy Run': [
           '<span class="session-detail-label">5min easy warm-up</span> @ 6:45/km',
           '<span class="session-detail-label">Main distance</span> @ easy pace (see pace/distance above)',
           '<span class="session-detail-label">5min easy cool-down</span> @ 6:45/km'
+        ],
+        '🏃 RACE DAY': [
+          '<span class="session-detail-label">Race goal:</span> Sub-2:00 (5:41/km average)',
+          '<span class="session-detail-label">Distance:</span> 21.1km',
+          '<hr style="margin: 8px 0; border: none; border-top: 1px solid #555;">',
+          '<span class="session-detail-label">⛽ Race-Day Fuelling Plan</span>',
+          '<span class="session-detail-label">Pre-race (2–3 hours before):</span> Toast, banana, or oats + water',
+          '<span class="session-detail-label">Hydration:</span> Drink 150–200ml water every 15–20min at aid stations',
+          '<span class="session-detail-label">Fuel (same as training):</span>',
+          '• Gel at km 5 – 20–25g carbs',
+          '• Gel at km 10 – 20–25g carbs',
+          '• Gel at km 15 – 20–25g carbs',
+          '• Small gel/bar at km 18 if needed',
+          'Remember: You\'ve trained this distance. Trust the process. You\'ve got this! 💪'
         ]
       };
       return details[title] || null;
@@ -915,8 +976,8 @@
           const hasDetails = details !== null;
           
           const titleHTML = isHRC 
-            ? `<div class="session-title">${session.title}<span class="hrc-badge">🏃 HRC</span></div>`
-            : `<div class="session-title">${session.title}${hasDetails ? '<span class="session-detail-chevron">▶</span>' : ''}</div>`;
+            ? `<div class="session-title">${session.title}<span class="hrc-badge">🏃 HRC</span>${session.hasFuel ? '<span class="fuel-badge">⛽ Fuel</span>' : ''}</div>`
+            : `<div class="session-title">${session.title}${session.hasFuel ? '<span class="fuel-badge">⛽ Fuel</span>' : ''}${hasDetails ? '<span class="session-detail-chevron">▶</span>' : ''}</div>`;
           
           const detailsHTML = hasDetails
             ? `<div class="session-details">
