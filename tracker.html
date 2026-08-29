@@ -417,15 +417,15 @@
     
     button {
       flex: 1;
-      background: white;
+      background: #3d3d7a;
       border: none;
       padding: 12px 16px;
       border-radius: 10px;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      color: #FFED4E;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      color: white;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
       transition: all 0.2s;
     }
     
@@ -434,12 +434,13 @@
     }
     
     .race-day {
-      background: #fffbeb !important;
-      border-color: #fbbf24 !important;
+      background: #2d2d5f !important;
+      border-color: #FFED4E !important;
+      border-width: 2px !important;
     }
     
     .race-day .session-title {
-      color: #d97706;
+      color: #fff;
       font-weight: 700;
     }
     
@@ -482,7 +483,7 @@
     <div class="header">
       <img src="mcr-half-logo.png" alt="MCR Half Logo" class="header-logo">
       <h1>Rick's Training Plan</h1>
-      <p>Race Day Sunday 4 October 2026</p>
+      <p>Asics MCR Half Marathon • Sunday 4 October 2026</p>
     </div>
     
     <div class="stats">
@@ -580,18 +581,21 @@
       return Math.ceil(diff / (1000 * 60 * 60 * 24));
     }
     
-    function showMotivationToast() {
-      const daysLeft = getDaysToRace();
-      
-      if (daysLeft < 0) {
-        return; // Race day or past
-      }
-      
+    function showMotivationToast(isRaceDay = false, weekIdx = null, sessionIdx = null) {
       const toast = document.createElement('div');
       toast.className = 'toast';
+      
+      let message = 'Great work! Keep pushing forward.';
+      
+      if (isRaceDay) {
+        message = 'YOU DID IT! YOU RAN A HALF MARATHON! 🏃‍♂️';
+      } else if (weekIdx !== null && sessionIdx !== null) {
+        message = getSessionMessage(weekIdx, sessionIdx);
+      }
+      
       toast.innerHTML = `
         <div class="toast-message">
-          <span class="toast-emoji">🎉</span> Nice work! You're on track and there's <strong>${daysLeft}</strong> day${daysLeft !== 1 ? 's' : ''} to go before race day — you've got this!
+          <span class="toast-emoji">🎉</span> ${message}
         </div>
       `;
       
@@ -611,12 +615,12 @@
           week: 1,
           dates: 'Sat 29 Aug – Fri 4 Sep',
           sessions: [
-            { day: 'Sat 29 Aug', title: 'Speed Work: 6x600m', pace: '4:30/km efforts', distance: '~8.5km' },
-            { day: 'Sun 30 Aug', title: 'Long Run', pace: '6:10/km', distance: '12km' },
-            { day: 'Mon 31 Aug', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km' },
+            { day: 'Sat 29 Aug', title: 'Speed Work: 6x600m', pace: '4:30/km efforts', distance: '~8.5km', duration: '~50 min' },
+            { day: 'Sun 30 Aug', title: 'Long Run', pace: '6:10/km', distance: '12km', duration: '~85 min' },
+            { day: 'Mon 31 Aug', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km', duration: '~60–65 min' },
             { day: 'Tue 1 Sep', title: 'Rest Day', pace: 'Recovery', distance: 'Recovery is key! 10,000 steps optional.', isRestDay: true },
-            { day: 'Wed 2 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km' },
-            { day: 'Thu 3 Sep', title: 'Easy Run', pace: '6:45/km', distance: '6–7km' },
+            { day: 'Wed 2 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km', duration: '~60–65 min' },
+            { day: 'Thu 3 Sep', title: 'Easy Run', pace: '6:45/km', distance: '6–7km', duration: '~50–55 min' },
             { day: 'Fri 4 Sep', title: 'Rest Day', pace: 'Recovery', distance: 'Recovery is key! 10,000 steps optional.', isRestDay: true }
           ]
         },
@@ -624,12 +628,12 @@
           week: 2,
           dates: 'Sat 5 – Fri 11 Sep',
           sessions: [
-            { day: 'Sat 5 Sep', title: 'Easy Run', pace: '6:45/km', distance: '6–7km' },
-            { day: 'Sun 6 Sep', title: 'Long Run: 14–15km', pace: '6:05/km', distance: '14–15km', hasFuel: true },
-            { day: 'Mon 7 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km' },
+            { day: 'Sat 5 Sep', title: 'Easy Run', pace: '6:45/km', distance: '6–7km', duration: '~50–55 min' },
+            { day: 'Sun 6 Sep', title: 'Long Run: 14–15km', pace: '6:05/km', distance: '14–15km', hasFuel: true, duration: '~100–110 min' },
+            { day: 'Mon 7 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km', duration: '~60–65 min' },
             { day: 'Tue 8 Sep', title: 'Rest Day', pace: 'Recovery', distance: 'Recovery is key! 10,000 steps optional.', isRestDay: true },
-            { day: 'Wed 9 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km' },
-            { day: 'Thu 10 Sep', title: 'Tempo: 2x8min', pace: '5:55/km', distance: '~10km' },
+            { day: 'Wed 9 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km', duration: '~60–65 min' },
+            { day: 'Thu 10 Sep', title: 'Tempo: 2x8min', pace: '5:55/km', distance: '~10km', duration: '~40–45 min' },
             { day: 'Fri 11 Sep', title: 'Rest Day', pace: 'Recovery', distance: 'Recovery is key! 10,000 steps optional.', isRestDay: true }
           ]
         },
@@ -637,12 +641,12 @@
           week: 3,
           dates: 'Sat 12 – Fri 18 Sep',
           sessions: [
-            { day: 'Sat 12 Sep', title: 'Easy Run', pace: '6:45/km', distance: '5–6km' },
-            { day: 'Sun 13 Sep', title: 'Long Run: 21.1km (Full Race Distance)', pace: '6:10/km', distance: '21.1km – FULL RACE DISTANCE', hasFuel: true },
-            { day: 'Mon 14 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km' },
+            { day: 'Sat 12 Sep', title: 'Easy Run', pace: '6:45/km', distance: '5–6km', duration: '~45–50 min' },
+            { day: 'Sun 13 Sep', title: 'Long Run: 21.1km (Full Race Distance)', pace: '6:10/km', distance: '21.1km – FULL RACE DISTANCE', hasFuel: true, duration: '~140 min (2h 20m)' },
+            { day: 'Mon 14 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km', duration: '~60–65 min' },
             { day: 'Tue 15 Sep', title: 'Rest Day', pace: 'Recovery', distance: 'Recovery is key! 10,000 steps optional.', isRestDay: true },
-            { day: 'Wed 16 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km' },
-            { day: 'Thu 17 Sep', title: 'Easy Run', pace: '6:45/km', distance: '3km' },
+            { day: 'Wed 16 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km', duration: '~60–65 min' },
+            { day: 'Thu 17 Sep', title: 'Easy Run', pace: '6:45/km', distance: '3km', duration: '~25–30 min' },
             { day: 'Fri 18 Sep', title: 'Rest Day', pace: 'Recovery', distance: 'Recovery is key! 10,000 steps optional.', isRestDay: true }
           ]
         },
@@ -650,12 +654,12 @@
           week: 4,
           dates: 'Sat 19 – Fri 25 Sep',
           sessions: [
-            { day: 'Sat 19 Sep', title: 'Easy Run', pace: '6:45/km', distance: '4–5km' },
-            { day: 'Sun 20 Sep', title: 'Long Run: 14km', pace: '6:05/km', distance: '14km', hasFuel: true },
-            { day: 'Mon 21 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km' },
+            { day: 'Sat 19 Sep', title: 'Easy Run', pace: '6:45/km', distance: '4–5km', duration: '~40–45 min' },
+            { day: 'Sun 20 Sep', title: 'Long Run: 14km', pace: '6:05/km', distance: '14km', hasFuel: true, duration: '~95 min' },
+            { day: 'Mon 21 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km', duration: '~60–65 min' },
             { day: 'Tue 22 Sep', title: 'Rest Day', pace: 'Recovery', distance: 'Recovery is key! 10,000 steps optional.', isRestDay: true },
-            { day: 'Wed 23 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km' },
-            { day: 'Thu 24 Sep', title: 'Race Pace Steady', pace: '5:41/km', distance: '~8–9km' },
+            { day: 'Wed 23 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km', duration: '~60–65 min' },
+            { day: 'Thu 24 Sep', title: 'Race Pace Steady', pace: '5:41/km', distance: '~8–9km', duration: '~55–60 min' },
             { day: 'Fri 25 Sep', title: 'Rest Day', pace: 'Recovery', distance: 'Recovery is key! 10,000 steps optional.', isRestDay: true }
           ]
         },
@@ -663,14 +667,14 @@
           week: 5,
           dates: 'Sat 26 Sep – Sun 4 Oct',
           sessions: [
-            { day: 'Sat 26 Sep', title: 'Easy Run', pace: '6:45/km', distance: '4–5km' },
-            { day: 'Sun 27 Sep', title: 'Easy Run', pace: '6:45/km', distance: '5–6km' },
-            { day: 'Mon 28 Sep', title: 'Run Club', pace: '6:31–7:27/km', distance: '9km' },
+            { day: 'Sat 26 Sep', title: 'Easy Run', pace: '6:45/km', distance: '4–5km', duration: '~40–45 min' },
+            { day: 'Sun 27 Sep', title: 'Easy Run', pace: '6:45/km', distance: '5–6km', duration: '~45–50 min' },
+            { day: 'Mon 28 Sep', title: 'Run Club', pace: '6:31–7:27/km', distance: '9km', duration: '~60–70 min' },
             { day: 'Tue 29 Sep', title: 'Rest Day', pace: 'Recovery', distance: 'Recovery is key! 10,000 steps optional.', isRestDay: true },
-            { day: 'Wed 30 Sep', title: 'Sharpener: 3x2min', pace: '5:41/km', distance: '~6km' },
-            { day: 'Thu 1 Oct', title: 'Easy Run', pace: '6:45/km', distance: '3km' },
+            { day: 'Wed 30 Sep', title: 'Sharpener: 3x2min', pace: '5:41/km', distance: '~6km', duration: '~25–30 min' },
+            { day: 'Thu 1 Oct', title: 'Easy Run', pace: '6:45/km', distance: '3km', duration: '~25–30 min' },
             { day: 'Sat 3 Oct', title: 'Rest Day', pace: 'Recovery', distance: 'Recovery is key! 10,000 steps optional.', isRestDay: true },
-            { day: 'Sun 4 Oct', title: '🏃 RACE DAY', pace: 'Race pace: 5:41/km', distance: '21.1km', hasFuel: true }
+            { day: 'Sun 4 Oct', title: '🏃 RACE DAY', pace: 'Race pace: 5:55/km', distance: '21.1km', hasFuel: true, duration: '~2h 05m (goal)' }
           ]
         }
       ]
@@ -732,15 +736,86 @@
       }
     }
     
+    function getSessionMessage(weekIdx, sessionIdx) {
+      const messages = {
+        // Week 1
+        '0-0': 'You\'ve started strong with speed work. Tomorrow\'s a long run—trust the process. Rest well tonight.',
+        '0-1': 'Great baseline long run! Tomorrow it\'s Run Club with the group. Easy and steady.',
+        '0-2': 'Good work with the group! Tomorrow\'s rest. Make the most of it—recovery is key.',
+        '0-4': 'Another solid Run Club session! Tomorrow\'s an easy run. Keep it light and enjoy it.',
+        '0-5': 'Perfect easy run to close the week. Tomorrow\'s rest. You\'ve earned it.',
+        
+        // Week 2
+        '1-0': 'Easy warm-up done. Tomorrow\'s your first big long run build—14-15km awaits. Rest well and fuel up!',
+        '1-1': 'Brilliant! You\'ve built up to 14-15km with fuel strategy. Tomorrow it\'s Run Club. Easy pace, steady effort.',
+        '1-2': 'Solid run with the group. Tomorrow\'s rest. Recovery is just as important as the hard work.',
+        '1-4': 'Another group session done! Tomorrow\'s tempo work. This is where speed endurance comes in.',
+        '1-5': 'Excellent tempo session! You\'re building speed and strength. Tomorrow\'s rest—you\'ve earned it.',
+        
+        // Week 3
+        '2-0': 'Easy warm-up done. Tomorrow you\'re running the FULL RACE DISTANCE (21.1km)! Rest well tonight and fuel well in the morning. You\'ve got this.',
+        '2-1': 'YOU RAN 21.1KM! You\'ve done the full distance—this is HUGE. Tomorrow it\'s Run Club. Keep it easy after that epic effort.',
+        '2-2': 'Good run with the group. Tomorrow\'s rest. Your body needs proper recovery after that long run.',
+        '2-4': 'Another group session. Tomorrow\'s just a short easy 3km to keep loose and recover.',
+        '2-5': 'Short and easy—perfect active recovery. Tomorrow\'s rest. You\'ve nailed Week 3. The hard work is done.',
+        
+        // Week 4
+        '3-0': 'Easy warm-up done. Tomorrow\'s your 14km long run. You know this distance now—run it strong but controlled.',
+        '3-1': '14km done! That felt easier than Week 3, didn\'t it? Tomorrow it\'s Run Club. Steady, confident effort.',
+        '3-2': 'Good group run. Tomorrow\'s rest. Your body is adapting beautifully to the training.',
+        '3-4': 'Another solid session. Tomorrow\'s race pace work at 5:55/km. This is what race day will feel like.',
+        '3-5': 'Excellent race pace session! You know exactly what 5:55/km feels like now. Tomorrow\'s rest—just recovery and confidence building.',
+        
+        // Week 5
+        '4-0': 'Easy run done. Tomorrow\'s another easy one. We\'re into the taper week now—less volume, fresher legs.',
+        '4-1': 'Another easy run. Tomorrow it\'s Run Club (Group 2, easier pace). The taper is working. You\'re being primed.',
+        '4-2': 'Easy group run done. Tomorrow\'s rest. You\'re being shaped perfectly for Sunday.',
+        '4-4': 'Sharp work! You\'re ready. Tomorrow\'s just 3km easy to keep loose. Then two rest days to save everything for Sunday.',
+        '4-5': '3km easy, perfect. Tomorrow\'s a rest day, then Saturday rest. Save all your energy for Sunday—your first half marathon is waiting.',
+        '4-7': 'YOU DID IT! YOU RAN A HALF MARATHON! 🏃‍♂️'
+      };
+      
+      return messages[`${weekIdx}-${sessionIdx}`] || 'Great work! Keep pushing forward.';
+    }
+    
     function toggleSession(weekIdx, sessionIdx) {
       const session = plan.weeks[weekIdx].sessions[sessionIdx];
+      
+      // Prevent unchecking if trying to check
+      if (!state[weekIdx][sessionIdx]) {
+        // Check if this is a non-rest day session
+        if (!session.isRestDay) {
+          // Find previous non-rest-day session
+          let allSessions = [];
+          for (let w = 0; w < plan.weeks.length; w++) {
+            for (let s = 0; s < plan.weeks[w].sessions.length; s++) {
+              if (!plan.weeks[w].sessions[s].isRestDay) {
+                allSessions.push({ week: w, session: s });
+              }
+            }
+          }
+          
+          // Find current session index in non-rest-day list
+          let currentIdx = allSessions.findIndex(s => s.week === weekIdx && s.session === sessionIdx);
+          
+          // If not the first session, check if previous is done
+          if (currentIdx > 0) {
+            const prevSess = allSessions[currentIdx - 1];
+            if (!state[prevSess.week][prevSess.session]) {
+              alert('You need to complete the previous run first!');
+              return;
+            }
+          }
+        }
+      }
+      
       state[weekIdx][sessionIdx] = !state[weekIdx][sessionIdx];
       saveState();
       render();
       
       if (state[weekIdx][sessionIdx] && !session.isRestDay) {
         showConfetti();
-        showMotivationToast();
+        showMotivationToast(session.title === '🏃 RACE DAY', weekIdx, sessionIdx);
       }
     }
     
@@ -854,7 +929,13 @@
         ],
         '🏃 RACE DAY': [
           '<span class="session-detail-label">Distance:</span> 21.1km',
-          '<span class="session-detail-label">Pacing strategy:</span> 5:41/km (same as training)',
+          '<span class="session-detail-label">🎯 Realistic Race Goal: 2:05 (5:55/km average)</span>',
+          '<span class="session-detail-label">Pacing Strategy</span>',
+          '• <span class="session-detail-label">km 0–5 (Start – easy):</span> Hold 6:00/km. The first 5km feels fresh; don\'t get swept up. You have 115 minutes for the rest.',
+          '• <span class="session-detail-label">km 5–12 (Build – settle in):</span> Drop to 5:55/km. This is your race pace. Fuel at km 5 and 10. Enjoying it? Great. Legs heavy? Normal. Keep moving.',
+          '• <span class="session-detail-label">km 12–17 (Sweet spot):</span> Hold 5:55/km. You\'re more than halfway. Take gel at km 15. Hydrate. You\'ve got this.',
+          '• <span class="session-detail-label">km 17–21.1 (The grind):</span> Pace might slip to 6:00–6:05/km. That\'s completely fine. You\'re finishing strong. One foot in front of the other.',
+          '<span class="session-detail-label">Remember:</span> A 2:05 first half marathon is a <strong>fantastic</strong> achievement. You\'ve trained smart. You\'ve done the distance in Week 3. Enjoy the day.',
           '<hr style="margin: 8px 0; border: none; border-top: 1px solid #555;">',
           '<span class="session-detail-label">⛽ Race-Day Fuelling Plan</span>',
           '<span class="session-detail-label">Pre-race (2–3 hours before):</span> Toast, banana, or oats + water',
@@ -864,7 +945,7 @@
           '• Gel at km 10 – 20–25g carbs',
           '• Gel at km 15 – 20–25g carbs',
           '• Small gel/bar at km 18 if needed',
-          'You\'ve trained this distance. Follow the pacing. Enjoy the day. You\'ve got this! 💪'
+          'Run the plan. Trust the training. You\'ve earned this. 💪'
         ]
       };
       return details[title] || null;
@@ -999,7 +1080,7 @@
           textEl.innerHTML = `
             ${dayHTML}
             ${titleHTML}
-            <div class="session-pace">${session.pace} • ${session.distance}</div>
+            <div class="session-pace">${session.pace} • ${session.distance}${session.duration ? ` • ${session.duration}` : ''}</div>
             ${detailsHTML}
           `;
           
