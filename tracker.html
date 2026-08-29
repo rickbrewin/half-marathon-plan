@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="HM Tracker">
+  <title>AJ Bell Manchester Half Marathon Tracker</title>
+  <link rel="manifest" href="data:application/json,{%22name%22:%22Half Marathon Tracker%22,%22short_name%22:%22HM Tracker%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%22%23ffffff%22,%22theme_color%22:%22%23ffffff%22}">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f9f9f7;
+      color: #1a1a1a;
+    }
+    
+    body {
+      padding-top: max(12px, env(safe-area-inset-top));
+      padding-left: max(12px, env(safe-area-inset-left));
+      padding-right: max(12px, env(safe-area-inset-right));
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+    }
+    
+    .container {
+      max-width: 100%;
+      padding: 1rem;
+    }
+    
+    .header {
+      margin-bottom: 1.5rem;
+    }
+    
+    .header h1 {
+      font-size: 20px;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: #1a1a1a;
+    }
+    
+    .header p {
+      font-size: 13px;
+      color: #666;
+      margin: 0;
+    }
+    
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+    
+    .stat {
+      background: white;
+      border: 0.5px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 1rem;
+    }
+    
+    .stat-label {
+      font-size: 12px;
+      color: #999;
+      margin-bottom: 6px;
+    }
+    
+    .stat-value {
+      font-size: 24px;
+      font-weight: 500;
+      color: #1a1a1a;
+    }
+    
+    .progress-bar {
+      width: 100%;
+      height: 4px;
+      background: #e0e0e0;
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 0.5rem;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      background: #34a853;
+      transition: width 0.3s ease;
+    }
+    
+    .week {
+      margin-bottom: 2rem;
+    }
+    
+    .week-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0.75rem;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    
+    .week-header h2 {
+      font-size: 16px;
+      font-weight: 500;
+      margin: 0;
+      flex: 1;
+      color: #1a1a1a;
+    }
+    
+    .chevron {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      transition: transform 0.2s;
+      color: #999;
+    }
+    
+    .week.collapsed .chevron {
+      transform: rotate(-90deg);
+    }
+    
+    .sessions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 0 0.75rem;
+    }
+    
+    .week.collapsed .sessions {
+      display: none;
+    }
+    
+    .session {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 0.75rem;
+      background: white;
+      border: 0.5px solid #e0e0e0;
+      border-radius: 8px;
+    }
+    
+    .session input[type="checkbox"] {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      margin-top: 4px;
+      cursor: pointer;
+      accent-color: #34a853;
+    }
+    
+    .session.completed {
+      opacity: 0.6;
+    }
+    
+    .session.completed .session-text {
+      text-decoration: line-through;
+      color: #999;
+    }
+    
+    .session-text {
+      flex: 1;
+      line-height: 1.4;
+    }
+    
+    .session-day {
+      font-size: 13px;
+      font-weight: 500;
+      color: #666;
+    }
+    
+    .session-title {
+      font-size: 14px;
+      color: #1a1a1a;
+      margin: 2px 0;
+    }
+    
+    .session-pace {
+      font-size: 12px;
+      color: #999;
+    }
+    
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 0.5px solid #e0e0e0;
+      padding-bottom: 2rem;
+    }
+    
+    button {
+      flex: 1;
+      background: white;
+      border: 0.5px solid #d0d0d0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      color: #1a1a1a;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    
+    button:active {
+      background: #f0f0f0;
+    }
+    
+    .race-day {
+      background: #fff3e0 !important;
+      border-color: #ffe0b2 !important;
+    }
+    
+    .race-day .session-title {
+      color: #e65100;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>AJ Bell Manchester Half Marathon</h1>
+      <p>Target: sub-2:00 finish • Sunday 4 October 2026</p>
+    </div>
+    
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-label">Sessions completed</div>
+        <div class="stat-value" id="completed-count">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Progress</div>
+        <div class="stat-value" id="progress-pct">0%</div>
+      </div>
+    </div>
+    
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-bar" style="width: 0%;"></div>
+    </div>
+    
+    <div id="weeks-container"></div>
+    
+    <div class="actions">
+      <button onclick="resetAll()">Reset all</button>
+      <button onclick="markWeekDone()">Mark week done</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'rick-hm-plan-2026';
+    
+    const plan = {
+      weeks: [
+        {
+          week: 1,
+          dates: 'Sat 29 Aug – Fri 4 Sep',
+          sessions: [
+            { day: 'Sat 29 Aug', title: 'Speed Work: 6x600m', pace: '4:30/km efforts', distance: '~8.5km' },
+            { day: 'Sun 30 Aug', title: 'Long Run', pace: '6:10/km', distance: '12km' },
+            { day: 'Mon 31 Aug', title: 'Run Club (Gr 3)', pace: '6:13–7:09/km', distance: '9km' },
+            { day: 'Wed 2 Sep', title: 'Run Club (Gr 3)', pace: '6:13–7:09/km', distance: '9km' },
+            { day: 'Thu 3 Sep', title: 'Easy Run', pace: '6:45/km', distance: '6–7km' }
+          ]
+        },
+        {
+          week: 2,
+          dates: 'Sat 5 – Fri 11 Sep',
+          sessions: [
+            { day: 'Sat 5 Sep', title: 'Easy Run', pace: '6:45/km', distance: '6–7km' },
+            { day: 'Sun 6 Sep', title: 'Long Run', pace: '6:05/km', distance: '14–15km' },
+            { day: 'Mon 7 Sep', title: 'Run Club (Gr 3)', pace: '6:13–7:09/km', distance: '9km' },
+            { day: 'Wed 9 Sep', title: 'Run Club (Gr 3)', pace: '6:13–7:09/km', distance: '9km' },
+            { day: 'Thu 10 Sep', title: 'Tempo: 2x8min', pace: '5:55/km', distance: '~10km' }
+          ]
+        },
+        {
+          week: 3,
+          dates: 'Sat 12 – Fri 18 Sep',
+          sessions: [
+            { day: 'Sat 12 Sep', title: 'Easy Run', pace: '6:45/km', distance: '5–6km' },
+            { day: 'Sun 13 Sep', title: 'Long Run', pace: '6:00/km', distance: '16km' },
+            { day: 'Mon 14 Sep', title: 'Run Club (Gr 3)', pace: '6:13–7:09/km', distance: '9km' },
+            { day: 'Wed 16 Sep', title: 'Run Club (Gr 3)', pace: '6:13–7:09/km', distance: '9km' },
+            { day: 'Thu 17 Sep', title: 'Race Pace: 3x5min', pace: '5:41/km', distance: '~9.5km' }
+          ]
+        },
+        {
+          week: 4,
+          dates: 'Sat 19 – Fri 25 Sep',
+          sessions: [
+            { day: 'Sat 19 Sep', title: 'Easy Run', pace: '6:45/km', distance: '4–5km' },
+            { day: 'Sun 20 Sep', title: 'Long Run', pace: '6:05/km', distance: '14km' },
+            { day: 'Mon 21 Sep', title: 'Run Club (Gr 3)', pace: '6:13–7:09/km', distance: '9km' },
+            { day: 'Wed 23 Sep', title: 'Run Club (Gr 3)', pace: '6:13–7:09/km', distance: '9km' },
+            { day: 'Thu 24 Sep', title: 'VO2 Max: 5x3min', pace: '4:30/km', distance: '~8.5km' }
+          ]
+        },
+        {
+          week: 5,
+          dates: 'Sat 26 Sep – Sun 4 Oct',
+          sessions: [
+            { day: 'Sat 26 Sep', title: 'Easy Run', pace: '6:45/km', distance: '4–5km' },
+            { day: 'Sun 27 Sep', title: 'Easy Run', pace: '6:45/km', distance: '5–6km' },
+            { day: 'Mon 28 Sep', title: 'Run Club (Gr 2)', pace: '6:31–7:27/km', distance: '9km' },
+            { day: 'Wed 30 Sep', title: 'Sharpener: 3x2min', pace: '5:41/km', distance: '~6km' },
+            { day: 'Thu 1 Oct', title: 'Easy Run', pace: '6:45/km', distance: '3km' },
+            { day: 'Sun 4 Oct', title: '🏃 RACE DAY', pace: 'Sub-2:00 goal', distance: '21.1km' }
+          ]
+        }
+      ]
+    };
+    
+    let state = {};
+    
+    function loadState() {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+          state = JSON.parse(stored);
+        } else {
+          initState();
+        }
+      } catch (e) {
+        initState();
+      }
+      render();
+    }
+    
+    function initState() {
+      state = {};
+      plan.weeks.forEach((w, wi) => {
+        state[wi] = {};
+        w.sessions.forEach((s, si) => {
+          state[wi][si] = false;
+        });
+      });
+    }
+    
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Failed to save state', e);
+      }
+    }
+    
+    function toggleSession(weekIdx, sessionIdx) {
+      state[weekIdx][sessionIdx] = !state[weekIdx][sessionIdx];
+      saveState();
+      render();
+    }
+    
+    function resetAll() {
+      if (confirm('Reset all sessions? This cannot be undone.')) {
+        initState();
+        saveState();
+        render();
+      }
+    }
+    
+    function markWeekDone() {
+      const today = new Date();
+      let currentWeek = 0;
+      if (today >= new Date('2026-09-05')) currentWeek = 1;
+      if (today >= new Date('2026-09-12')) currentWeek = 2;
+      if (today >= new Date('2026-09-19')) currentWeek = 3;
+      if (today >= new Date('2026-09-26')) currentWeek = 4;
+      
+      plan.weeks[currentWeek].sessions.forEach((s, si) => {
+        state[currentWeek][si] = true;
+      });
+      saveState();
+      render();
+    }
+    
+    function getStats() {
+      let total = 0, completed = 0;
+      plan.weeks.forEach((w, wi) => {
+        w.sessions.forEach((s, si) => {
+          total++;
+          if (state[wi][si]) completed++;
+        });
+      });
+      return { total, completed, pct: total > 0 ? Math.round((completed / total) * 100) : 0 };
+    }
+    
+    function render() {
+      const stats = getStats();
+      document.getElementById('completed-count').textContent = stats.completed;
+      document.getElementById('progress-pct').textContent = stats.pct + '%';
+      document.getElementById('progress-bar').style.width = stats.pct + '%';
+      
+      const container = document.getElementById('weeks-container');
+      container.innerHTML = '';
+      
+      plan.weeks.forEach((week, weekIdx) => {
+        const weekEl = document.createElement('div');
+        weekEl.className = 'week';
+        
+        const weekDone = week.sessions.every((s, si) => state[weekIdx][si]);
+        if (weekDone && weekIdx < 4) weekEl.classList.add('collapsed');
+        
+        const headerEl = document.createElement('div');
+        headerEl.className = 'week-header';
+        headerEl.onclick = () => weekEl.classList.toggle('collapsed');
+        
+        headerEl.innerHTML = `
+          <h2>Week ${week.week} • ${week.dates}</h2>
+          <span class="chevron">▼</span>
+        `;
+        weekEl.appendChild(headerEl);
+        
+        const sessionsEl = document.createElement('div');
+        sessionsEl.className = 'sessions';
+        
+        week.sessions.forEach((session, sessionIdx) => {
+          const checked = state[weekIdx][sessionIdx];
+          const sessionEl = document.createElement('div');
+          sessionEl.className = 'session' + (checked ? ' completed' : '');
+          
+          if (session.day.includes('4 Oct')) {
+            sessionEl.classList.add('race-day');
+          }
+          
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = checked;
+          cb.onchange = () => toggleSession(weekIdx, sessionIdx);
+          
+          const textEl = document.createElement('div');
+          textEl.className = 'session-text';
+          textEl.innerHTML = `
+            <div class="session-day">${session.day}</div>
+            <div class="session-title">${session.title}</div>
+            <div class="session-pace">${session.pace} • ${session.distance}</div>
+          `;
+          
+          sessionEl.appendChild(cb);
+          sessionEl.appendChild(textEl);
+          sessionsEl.appendChild(sessionEl);
+        });
+        
+        weekEl.appendChild(sessionsEl);
+        container.appendChild(weekEl);
+      });
+    }
+    
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('data:application/javascript,' + encodeURIComponent(`
+        self.addEventListener('install', e => self.skipWaiting());
+        self.addEventListener('activate', e => e.waitUntil(clients.claim()));
+      `)).catch(() => {});
+    }
+    
+    loadState();
+  </script>
+</body>
+</html>
