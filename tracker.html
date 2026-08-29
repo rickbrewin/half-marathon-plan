@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="HM Tracker">
-  <title>AJ Bell Manchester Half Marathon Tracker</title>
+  <title>Asics MCR Half Tracker</title>
   <link rel="manifest" href="data:application/json,{%22name%22:%22Half Marathon Tracker%22,%22short_name%22:%22HM Tracker%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%22%23ffffff%22,%22theme_color%22:%22%23ffffff%22}">
   <style>
     * {
@@ -19,8 +19,9 @@
     html, body {
       height: 100%;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: #f9f9f7;
+      background: linear-gradient(135deg, #1a1a3a 0%, #2d2d5f 100%);
       color: #1a1a1a;
+      min-height: 100vh;
     }
     
     body {
@@ -37,18 +38,20 @@
     
     .header {
       margin-bottom: 1.5rem;
+      text-align: center;
     }
     
     .header h1 {
-      font-size: 20px;
-      font-weight: 500;
+      font-size: 24px;
+      font-weight: 700;
       margin-bottom: 0.5rem;
-      color: #1a1a1a;
+      color: white;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
     }
     
     .header p {
-      font-size: 13px;
-      color: #666;
+      font-size: 14px;
+      color: rgba(255,255,255,0.95);
       margin: 0;
     }
     
@@ -60,59 +63,106 @@
     }
     
     .stat {
-      background: white;
-      border: 0.5px solid #e0e0e0;
-      border-radius: 8px;
-      padding: 1rem;
+      background: #2d2d5f;
+      border: none;
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
     }
     
     .stat-label {
       font-size: 12px;
-      color: #999;
-      margin-bottom: 6px;
+      color: #FFED4E;
+      margin-bottom: 8px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
     
     .stat-value {
-      font-size: 24px;
-      font-weight: 500;
-      color: #1a1a1a;
+      font-size: 28px;
+      font-weight: 700;
+      color: #FFED4E;
     }
     
     .progress-bar {
       width: 100%;
-      height: 4px;
-      background: #e0e0e0;
-      border-radius: 2px;
+      height: 8px;
+      background: rgba(255,255,255,0.3);
+      border-radius: 4px;
       overflow: hidden;
-      margin-bottom: 0.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     }
     
     .progress-fill {
       height: 100%;
-      background: #34a853;
-      transition: width 0.3s ease;
+      background: linear-gradient(90deg, #10b981 0%, #06d6a0 100%);
+      transition: width 0.5s ease;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+    }
+    
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 1rem;
+      right: 1rem;
+      background: white;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      animation: slideUp 0.4s ease;
+      z-index: 1000;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+    
+    .toast-message {
+      font-size: 15px;
+      font-weight: 500;
+      color: #1a1a1a;
+      line-height: 1.5;
+    }
+    
+    .toast-emoji {
+      font-size: 20px;
+      margin-right: 8px;
+    }
+    
+    @keyframes slideUp {
+      from {
+        transform: translateY(100px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
     }
     
     .week {
-      margin-bottom: 2rem;
+      margin-bottom: 1.5rem;
     }
     
     .week-header {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 0.75rem;
+      padding: 1rem;
       cursor: pointer;
       user-select: none;
       -webkit-user-select: none;
+      background: #3d3d7a;
+      border-radius: 12px 12px 0 0;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     }
     
     .week-header h2 {
       font-size: 16px;
-      font-weight: 500;
+      font-weight: 600;
       margin: 0;
       flex: 1;
-      color: #1a1a1a;
+      color: #FFED4E;
     }
     
     .chevron {
@@ -120,7 +170,7 @@
       width: 16px;
       height: 16px;
       transition: transform 0.2s;
-      color: #999;
+      color: #FFED4E;
     }
     
     .week.collapsed .chevron {
@@ -131,7 +181,9 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      padding: 0 0.75rem;
+      padding: 0.75rem;
+      background: #3d3d7a;
+      border-radius: 0 0 12px 12px;
     }
     
     .week.collapsed .sessions {
@@ -143,92 +195,254 @@
       align-items: flex-start;
       gap: 12px;
       padding: 0.75rem;
-      background: white;
-      border: 0.5px solid #e0e0e0;
+      background: #2d2d5f;
+      border: 2px solid #000000;
       border-radius: 8px;
+      transition: all 0.2s;
     }
     
     .session input[type="checkbox"] {
       flex-shrink: 0;
-      width: 18px;
-      height: 18px;
-      margin-top: 4px;
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
       cursor: pointer;
-      accent-color: #34a853;
+      accent-color: #FFED4E;
     }
     
     .session.completed {
-      opacity: 0.6;
+      background: #2d2d5f;
+      border-color: #10b981;
     }
     
     .session.completed .session-text {
       text-decoration: line-through;
-      color: #999;
+      color: #b0b0b0;
     }
     
     .session-text {
       flex: 1;
-      line-height: 1.4;
+      line-height: 1.5;
+      color: #e0e0e0;
     }
     
     .session-day {
-      font-size: 13px;
-      font-weight: 500;
-      color: #666;
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
     
     .session-title {
       font-size: 14px;
-      color: #1a1a1a;
-      margin: 2px 0;
+      font-weight: 600;
+      color: #ffffff;
+      margin: 4px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .session-details {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #555;
+      font-size: 13px;
+      color: #b0b0b0;
+      line-height: 1.8;
+    }
+    
+    .session-details.expanded {
+      display: block;
+    }
+    
+    .session-detail-line {
+      margin-bottom: 8px;
+      padding-left: 8px;
+      border-left: 2px solid #FFED4E;
+    }
+    
+    .session-detail-label {
+      font-weight: 600;
+      color: #ffffff;
+    }
+    
+    .session-detail-chevron {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      margin-left: 8px;
+      transition: transform 0.2s;
+      color: #FFED4E;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+    
+    .session-detail-chevron.expanded {
+      transform: rotate(90deg);
+    }
+    
+    .hrc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #fcd34d;
+      color: #000;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      flex-shrink: 0;
     }
     
     .session-pace {
       font-size: 12px;
+      color: #ffffff;
+      font-weight: 500;
+    }
+    
+    .session-note-btn {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 8px;
+      background: #f0f0f0;
+      border: 1px solid #d0d0d0;
+      border-radius: 3px;
+      font-size: 11px;
+      color: #666;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+    
+    .session-note-btn:hover {
+      background: #e0e0e0;
+      color: #333;
+    }
+    
+    .session-note-btn.has-note {
+      background: #fff3cd;
+      border-color: #ffc107;
+      color: #856404;
+    }
+    
+    .session-notes {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #555;
+    }
+    
+    .session-notes.expanded {
+      display: block;
+    }
+    
+    .session-notes textarea {
+      width: 100%;
+      padding: 8px;
+      font-size: 13px;
+      font-family: inherit;
+      border: 1px solid #d0d0d0;
+      border-radius: 4px;
+      resize: vertical;
+      min-height: 60px;
+      box-sizing: border-box;
+      background: #ffffff;
+      color: #1a1a1a;
+    }
+    
+    .session-notes textarea:focus {
+      outline: none;
+      border-color: #FFED4E;
+      box-shadow: 0 0 0 2px rgba(255, 237, 74, 0.2);
+    }
+    
+    .session-notes-hint {
+      font-size: 11px;
       color: #999;
+      margin-top: 6px;
+      font-style: italic;
     }
     
     .actions {
       display: flex;
       gap: 8px;
-      margin-top: 1.5rem;
-      padding-top: 1rem;
-      border-top: 0.5px solid #e0e0e0;
+      margin-top: 2rem;
       padding-bottom: 2rem;
     }
     
     button {
       flex: 1;
       background: white;
-      border: 0.5px solid #d0d0d0;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 13px;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
       cursor: pointer;
-      color: #1a1a1a;
-      font-weight: 500;
-      transition: background 0.2s;
+      color: #FFED4E;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: all 0.2s;
     }
     
     button:active {
-      background: #f0f0f0;
+      transform: scale(0.98);
     }
     
     .race-day {
-      background: #fff3e0 !important;
-      border-color: #ffe0b2 !important;
+      background: #fffbeb !important;
+      border-color: #fbbf24 !important;
     }
     
     .race-day .session-title {
-      color: #e65100;
-      font-weight: 600;
+      color: #d97706;
+      font-weight: 700;
+    }
+    
+    .session.rest-day {
+      background: #2d2d5f;
+      border: 2px dashed #666;
+      opacity: 1 !important;
+      cursor: default;
+      pointer-events: none;
+    }
+    
+    .session.rest-day input[type="checkbox"] {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+      margin: 0 !important;
+    }
+    
+    .session.rest-day .session-text {
+      margin-left: 0;
+    }
+    
+    .rest-day .session-title {
+      color: #888;
+      font-style: italic;
+      font-weight: 500;
+    }
+    
+    .rest-day .session-day {
+      color: #888;
+    }
+    
+    .rest-day .session-pace {
+      color: #666;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
-      <h1>AJ Bell Manchester Half Marathon</h1>
+      <h1>Asics MCR Half 🏃</h1>
       <p>Target: sub-2:00 finish • Sunday 4 October 2026</p>
     </div>
     
@@ -256,7 +470,101 @@
   </div>
 
   <script>
+    // Lightweight confetti implementation without Worker dependency
+    function showConfetti() {
+      const canvas = document.createElement('canvas');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      canvas.style.position = 'fixed';
+      canvas.style.top = '0';
+      canvas.style.left = '0';
+      canvas.style.pointerEvents = 'none';
+      canvas.style.zIndex = '9999';
+      document.body.appendChild(canvas);
+      
+      const ctx = canvas.getContext('2d');
+      const confetti = [];
+      const colors = ['#FFED4E', '#1a1a3a', '#ffffff', '#FFED4E', '#2d2d5f'];
+      
+      for (let i = 0; i < 100; i++) {
+        confetti.push({
+          x: Math.random() * canvas.width,
+          y: canvas.height / 2,
+          vx: (Math.random() - 0.5) * 8,
+          vy: Math.random() * 5 - 2,
+          size: Math.random() * 6 + 2,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * Math.PI * 2
+        });
+      }
+      
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        let allFallen = true;
+        confetti.forEach(p => {
+          if (p.y < canvas.height) {
+            allFallen = false;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.1; // gravity
+            p.rotation += 0.05;
+            
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotation);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+            ctx.restore();
+          }
+        });
+        
+        if (!allFallen) {
+          requestAnimationFrame(animate);
+        } else {
+          canvas.remove();
+        }
+      }
+      
+      animate();
+    }
+    
     const STORAGE_KEY = 'rick-hm-plan-2026';
+    const RACE_DAY = new Date('2026-10-04');
+    
+    function getDaysToRace() {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const raceDate = new Date(RACE_DAY);
+      raceDate.setHours(0, 0, 0, 0);
+      const diff = raceDate - today;
+      return Math.ceil(diff / (1000 * 60 * 60 * 24));
+    }
+    
+    function showMotivationToast() {
+      const daysLeft = getDaysToRace();
+      
+      if (daysLeft < 0) {
+        return; // Race day or past
+      }
+      
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerHTML = `
+        <div class="toast-message">
+          <span class="toast-emoji">🎉</span> Nice work! You're on track and there's <strong>${daysLeft}</strong> day${daysLeft !== 1 ? 's' : ''} to go before race day — you've got this!
+        </div>
+      `;
+      
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.style.animation = 'slideUp 0.4s ease reverse';
+        setTimeout(() => {
+          toast.remove();
+        }, 400);
+      }, 3000);
+    }
     
     const plan = {
       weeks: [
@@ -266,9 +574,11 @@
           sessions: [
             { day: 'Sat 29 Aug', title: 'Speed Work: 6x600m', pace: '4:30/km efforts', distance: '~8.5km' },
             { day: 'Sun 30 Aug', title: 'Long Run', pace: '6:10/km', distance: '12km' },
-            { day: 'Mon 31 Aug', title: 'Run Club (Gr 3)', pace: '6:13–7:09/km', distance: '9km' },
-            { day: 'Wed 2 Sep', title: 'Run Club (Gr 3)', pace: '6:13–7:09/km', distance: '9km' },
-            { day: 'Thu 3 Sep', title: 'Easy Run', pace: '6:45/km', distance: '6–7km' }
+            { day: 'Mon 31 Aug', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km' },
+            { day: 'Tue 1 Sep', title: 'Rest Day', pace: 'Recovery', distance: 'Recovery is key! 10,000 steps optional.', isRestDay: true },
+            { day: 'Wed 2 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km' },
+            { day: 'Thu 3 Sep', title: 'Easy Run', pace: '6:45/km', distance: '6–7km' },
+            { day: 'Fri 4 Sep', title: 'Rest Day', pace: 'Recovery', distance: 'Recovery is key! 10,000 steps optional.', isRestDay: true }
           ]
         },
         {
@@ -277,9 +587,11 @@
           sessions: [
             { day: 'Sat 5 Sep', title: 'Easy Run', pace: '6:45/km', distance: '6–7km' },
             { day: 'Sun 6 Sep', title: 'Long Run', pace: '6:05/km', distance: '14–15km' },
-            { day: 'Mon 7 Sep', title: 'Run Club (Gr 3)', pace: '6:13–7:09/km', distance: '9km' },
-            { day: 'Wed 9 Sep', title: 'Run Club (Gr 3)', pace: '6:13–7:09/km', distance: '9km' },
-            { day: 'Thu 10 Sep', title: 'Tempo: 2x8min', pace: '5:55/km', distance: '~10km' }
+            { day: 'Mon 7 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km' },
+            { day: 'Tue 8 Sep', title: 'Rest Day', pace: 'Recovery', distance: 'Recovery is key! 10,000 steps optional.', isRestDay: true },
+            { day: 'Wed 9 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km' },
+            { day: 'Thu 10 Sep', title: 'Tempo: 2x8min', pace: '5:55/km', distance: '~10km' },
+            { day: 'Fri 11 Sep', title: 'Rest Day', pace: 'Recovery', distance: 'Recovery is key! 10,000 steps optional.', isRestDay: true }
           ]
         },
         {
@@ -288,9 +600,11 @@
           sessions: [
             { day: 'Sat 12 Sep', title: 'Easy Run', pace: '6:45/km', distance: '5–6km' },
             { day: 'Sun 13 Sep', title: 'Long Run', pace: '6:00/km', distance: '16km' },
-            { day: 'Mon 14 Sep', title: 'Run Club (Gr 3)', pace: '6:13–7:09/km', distance: '9km' },
-            { day: 'Wed 16 Sep', title: 'Run Club (Gr 3)', pace: '6:13–7:09/km', distance: '9km' },
-            { day: 'Thu 17 Sep', title: 'Race Pace: 3x5min', pace: '5:41/km', distance: '~9.5km' }
+            { day: 'Mon 14 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km' },
+            { day: 'Tue 15 Sep', title: 'Rest Day', pace: 'Recovery', distance: 'Recovery is key! 10,000 steps optional.', isRestDay: true },
+            { day: 'Wed 16 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km' },
+            { day: 'Thu 17 Sep', title: 'Race Pace: 3x5min', pace: '5:41/km', distance: '~9.5km' },
+            { day: 'Fri 18 Sep', title: 'Rest Day', pace: 'Recovery', distance: 'Recovery is key! 10,000 steps optional.', isRestDay: true }
           ]
         },
         {
@@ -299,9 +613,11 @@
           sessions: [
             { day: 'Sat 19 Sep', title: 'Easy Run', pace: '6:45/km', distance: '4–5km' },
             { day: 'Sun 20 Sep', title: 'Long Run', pace: '6:05/km', distance: '14km' },
-            { day: 'Mon 21 Sep', title: 'Run Club (Gr 3)', pace: '6:13–7:09/km', distance: '9km' },
-            { day: 'Wed 23 Sep', title: 'Run Club (Gr 3)', pace: '6:13–7:09/km', distance: '9km' },
-            { day: 'Thu 24 Sep', title: 'VO2 Max: 5x3min', pace: '4:30/km', distance: '~8.5km' }
+            { day: 'Mon 21 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km' },
+            { day: 'Tue 22 Sep', title: 'Rest Day', pace: 'Recovery', distance: 'Recovery is key! 10,000 steps optional.', isRestDay: true },
+            { day: 'Wed 23 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km' },
+            { day: 'Thu 24 Sep', title: 'Race Pace Steady', pace: '5:41/km', distance: '~8–9km' },
+            { day: 'Fri 25 Sep', title: 'Rest Day', pace: 'Recovery', distance: 'Recovery is key! 10,000 steps optional.', isRestDay: true }
           ]
         },
         {
@@ -310,15 +626,16 @@
           sessions: [
             { day: 'Sat 26 Sep', title: 'Easy Run', pace: '6:45/km', distance: '4–5km' },
             { day: 'Sun 27 Sep', title: 'Easy Run', pace: '6:45/km', distance: '5–6km' },
-            { day: 'Mon 28 Sep', title: 'Run Club (Gr 2)', pace: '6:31–7:27/km', distance: '9km' },
+            { day: 'Mon 28 Sep', title: 'Run Club', pace: '6:31–7:27/km', distance: '9km' },
+            { day: 'Tue 29 Sep', title: 'Rest Day', pace: 'Recovery', distance: 'Recovery is key! 10,000 steps optional.', isRestDay: true },
             { day: 'Wed 30 Sep', title: 'Sharpener: 3x2min', pace: '5:41/km', distance: '~6km' },
             { day: 'Thu 1 Oct', title: 'Easy Run', pace: '6:45/km', distance: '3km' },
+            { day: 'Sat 3 Oct', title: 'Rest Day', pace: 'Recovery', distance: 'Recovery is key! 10,000 steps optional.', isRestDay: true },
             { day: 'Sun 4 Oct', title: '🏃 RACE DAY', pace: 'Sub-2:00 goal', distance: '21.1km' }
           ]
         }
       ]
-    };
-    
+    };    
     let state = {};
     
     function loadState() {
@@ -353,10 +670,41 @@
       }
     }
     
+    function getNotes(weekIdx, sessionIdx) {
+      try {
+        const notesData = JSON.parse(localStorage.getItem('rick-hm-notes-2026') || '{}');
+        const key = `${weekIdx}-${sessionIdx}`;
+        return notesData[key] || '';
+      } catch (e) {
+        return '';
+      }
+    }
+    
+    function saveNote(weekIdx, sessionIdx, noteText) {
+      try {
+        const notesData = JSON.parse(localStorage.getItem('rick-hm-notes-2026') || '{}');
+        const key = `${weekIdx}-${sessionIdx}`;
+        if (noteText.trim()) {
+          notesData[key] = noteText;
+        } else {
+          delete notesData[key];
+        }
+        localStorage.setItem('rick-hm-notes-2026', JSON.stringify(notesData));
+      } catch (e) {
+        console.error('Failed to save note', e);
+      }
+    }
+    
     function toggleSession(weekIdx, sessionIdx) {
+      const session = plan.weeks[weekIdx].sessions[sessionIdx];
       state[weekIdx][sessionIdx] = !state[weekIdx][sessionIdx];
       saveState();
       render();
+      
+      if (state[weekIdx][sessionIdx] && !session.isRestDay) {
+        showConfetti();
+        showMotivationToast();
+      }
     }
     
     function resetAll() {
@@ -382,12 +730,107 @@
       render();
     }
     
+    function getSessionDetails(title) {
+      const details = {
+        'Speed Work: 6x600m': [
+          '<span class="session-detail-label">10min warm-up</span> @ 6:45/km',
+          '<span class="session-detail-label">6x600m</span> @ 4:30/km',
+          '<span class="session-detail-label">90sec easy jog</span> @ 6:30–7:00/km (between reps)',
+          '<span class="session-detail-label">10min cool-down</span> @ 6:45/km'
+        ],
+        'Tempo: 2x8min': [
+          '<span class="session-detail-label">10min warm-up</span> @ 6:45/km',
+          '<span class="session-detail-label">8min</span> @ 5:55/km',
+          '<span class="session-detail-label">3min easy jog</span> @ 6:30–7:00/km (recovery)',
+          '<span class="session-detail-label">8min</span> @ 5:55/km',
+          '<span class="session-detail-label">10min cool-down</span> @ 6:45/km'
+        ],
+        'Race Pace: 3x5min': [
+          '<span class="session-detail-label">10min warm-up</span> @ 6:45/km',
+          '<span class="session-detail-label">5min</span> @ 5:41/km',
+          '<span class="session-detail-label">2min easy jog</span> @ 6:30–7:00/km (recovery)',
+          '<span class="session-detail-label">5min</span> @ 5:41/km',
+          '<span class="session-detail-label">2min easy jog</span> @ 6:30–7:00/km (recovery)',
+          '<span class="session-detail-label">5min</span> @ 5:41/km',
+          '<span class="session-detail-label">10min cool-down</span> @ 6:45/km'
+        ],
+        'Race Pace Steady': [
+          '<span class="session-detail-label">10min warm-up</span> @ 6:45/km',
+          '<span class="session-detail-label">6–7km steady</span> @ 5:41/km (race pace)',
+          '<span class="session-detail-label">10min cool-down</span> @ 6:45/km'
+        ],
+        'VO2 Max: 5x3min': [
+          '<span class="session-detail-label">10min warm-up</span> @ 6:45/km',
+          '<span class="session-detail-label">5x3min</span> @ 4:30/km (hard)',
+          '<span class="session-detail-label">90sec easy jog</span> @ 6:30–7:00/km (between reps)',
+          '<span class="session-detail-label">10min cool-down</span> @ 6:45/km'
+        ],
+        'Sharpener: 3x2min': [
+          '<span class="session-detail-label">10min warm-up</span> @ 6:45/km',
+          '<span class="session-detail-label">2min</span> @ 5:41/km',
+          '<span class="session-detail-label">90sec easy jog</span> @ 6:30–7:00/km (recovery)',
+          '<span class="session-detail-label">2min</span> @ 5:41/km',
+          '<span class="session-detail-label">90sec easy jog</span> @ 6:30–7:00/km (recovery)',
+          '<span class="session-detail-label">2min</span> @ 5:41/km',
+          '<span class="session-detail-label">5min cool-down</span> @ 6:45/km'
+        ],
+        'Long Run': [
+          '<span class="session-detail-label">5min easy warm-up</span> @ 6:45/km',
+          '<span class="session-detail-label">Main distance</span> @ steady easy pace (see pace/distance above)',
+          '<span class="session-detail-label">5min easy cool-down</span> @ 6:45/km'
+        ],
+        'Easy Run': [
+          '<span class="session-detail-label">5min easy warm-up</span> @ 6:45/km',
+          '<span class="session-detail-label">Main distance</span> @ easy pace (see pace/distance above)',
+          '<span class="session-detail-label">5min easy cool-down</span> @ 6:45/km'
+        ]
+      };
+      return details[title] || null;
+    }
+    
+    function getFullWeek(sessions) {
+      const dayNames = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+      const fullWeek = [];
+      
+      // Get the starting date from first session
+      const firstDayStr = sessions[0].day;
+      const sessionsByDay = {};
+      sessions.forEach(s => {
+        sessionsByDay[s.day] = s;
+      });
+      
+      // Generate all 7 days
+      dayNames.forEach((dayName, idx) => {
+        const sessionDay = sessions.find(s => s.day.startsWith(dayName));
+        if (sessionDay && sessionsByDay[sessionDay.day]) {
+          fullWeek.push(sessionsByDay[sessionDay.day]);
+        } else {
+          // Rest day
+          const dayNum = sessions.find(s => s.day.includes(dayName));
+          if (dayNum) {
+            const dayStr = dayNum.day;
+            fullWeek.push({
+              day: dayStr,
+              title: 'Rest Day',
+              pace: 'Recovery',
+              distance: 'Easy walk if desired',
+              isRestDay: true
+            });
+          }
+        }
+      });
+      
+      return fullWeek;
+    }
+    
     function getStats() {
       let total = 0, completed = 0;
       plan.weeks.forEach((w, wi) => {
         w.sessions.forEach((s, si) => {
-          total++;
-          if (state[wi][si]) completed++;
+          if (!s.isRestDay) {
+            total++;
+            if (state[wi][si]) completed++;
+          }
         });
       });
       return { total, completed, pct: total > 0 ? Math.round((completed / total) * 100) : 0 };
@@ -406,7 +849,11 @@
         const weekEl = document.createElement('div');
         weekEl.className = 'week';
         
-        const weekDone = week.sessions.every((s, si) => state[weekIdx][si]);
+        const nonRestSessions = week.sessions.filter(s => !s.isRestDay);
+        const weekDone = nonRestSessions.length > 0 && nonRestSessions.every((s, si) => {
+          const actualIdx = week.sessions.indexOf(s);
+          return state[weekIdx][actualIdx];
+        });
         if (weekDone && weekIdx < 4) weekEl.classList.add('collapsed');
         
         const headerEl = document.createElement('div');
@@ -431,6 +878,10 @@
             sessionEl.classList.add('race-day');
           }
           
+          if (session.isRestDay) {
+            sessionEl.classList.add('rest-day');
+          }
+          
           const cb = document.createElement('input');
           cb.type = 'checkbox';
           cb.checked = checked;
@@ -438,11 +889,81 @@
           
           const textEl = document.createElement('div');
           textEl.className = 'session-text';
+          const isHRC = session.title === 'Run Club';
+          const details = getSessionDetails(session.title);
+          const hasDetails = details !== null;
+          
+          const titleHTML = isHRC 
+            ? `<div class="session-title">${session.title}<span class="hrc-badge">🏃 HRC</span></div>`
+            : `<div class="session-title">${session.title}${hasDetails ? '<span class="session-detail-chevron">▶</span>' : ''}</div>`;
+          
+          const detailsHTML = hasDetails
+            ? `<div class="session-details">
+                ${details.map(d => `<div class="session-detail-line">${d}</div>`).join('')}
+              </div>`
+            : '';
+          
+          const existingNote = getNotes(weekIdx, sessionIdx);
+          const noteBtn = `<button class="session-note-btn${existingNote ? ' has-note' : ''}">📝 Note</button>`;
+          
           textEl.innerHTML = `
             <div class="session-day">${session.day}</div>
-            <div class="session-title">${session.title}</div>
-            <div class="session-pace">${session.pace} • ${session.distance}</div>
+            ${titleHTML}
+            <div class="session-pace">${session.pace} • ${session.distance}${!session.isRestDay ? noteBtn : ''}</div>
+            ${detailsHTML}
+            <div class="session-notes">
+              <textarea placeholder="e.g., Pace: 5:50/km | RPE: 7/10 | Legs felt strong, good recovery"></textarea>
+              <div class="session-notes-hint">Track actual pace, effort (RPE 1–10), and how you felt</div>
+            </div>
           `;
+          
+          // Add click handler for details toggle
+          if (hasDetails) {
+            const titleDiv = textEl.querySelector('.session-title');
+            titleDiv.style.cursor = 'pointer';
+            titleDiv.onclick = (e) => {
+              e.stopPropagation();
+              const detailsDiv = textEl.querySelector('.session-details');
+              const chevron = textEl.querySelector('.session-detail-chevron');
+              detailsDiv.classList.toggle('expanded');
+              chevron.classList.toggle('expanded');
+            };
+          }
+          
+          // Add note handler
+          if (!session.isRestDay) {
+            const noteBtn = textEl.querySelector('.session-note-btn');
+            const notesDiv = textEl.querySelector('.session-notes');
+            const textarea = textEl.querySelector('.session-notes textarea');
+            
+            // Load existing note
+            textarea.value = existingNote;
+            
+            // Toggle notes on button click
+            noteBtn.onclick = (e) => {
+              e.preventDefault();
+              notesDiv.classList.toggle('expanded');
+              if (notesDiv.classList.contains('expanded')) {
+                textarea.focus();
+              }
+            };
+            
+            // Save note on blur or Enter
+            textarea.onblur = () => {
+              saveNote(weekIdx, sessionIdx, textarea.value);
+              if (textarea.value.trim()) {
+                noteBtn.classList.add('has-note');
+              } else {
+                noteBtn.classList.remove('has-note');
+              }
+            };
+            
+            textarea.onkeydown = (e) => {
+              if (e.key === 'Enter' && e.ctrlKey) {
+                textarea.blur();
+              }
+            };
+          }
           
           sessionEl.appendChild(cb);
           sessionEl.appendChild(textEl);
