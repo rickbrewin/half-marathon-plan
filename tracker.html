@@ -629,7 +629,7 @@
           dates: 'Sat 5 – Fri 11 Sep',
           sessions: [
             { day: 'Sat 5 Sep', title: 'Easy Run', pace: '6:45/km', distance: '6–7km', duration: '~50–55 min' },
-            { day: 'Sun 6 Sep', title: 'Long Run: 14–15km', pace: '6:05/km', distance: '14–15km', hasFuel: true, duration: '~100–110 min' },
+            { day: 'Sun 6 Sep', title: 'Long Run: 14–15km', pace: '6:05/km', distance: '14–15km', hasFuel: true, duration: '~90–100 min' },
             { day: 'Mon 7 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km', duration: '~60–65 min' },
             { day: 'Tue 8 Sep', title: 'Rest Day', pace: 'Recovery', distance: 'Recovery is key! 10,000 steps optional.', isRestDay: true },
             { day: 'Wed 9 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km', duration: '~60–65 min' },
@@ -642,7 +642,7 @@
           dates: 'Sat 12 – Fri 18 Sep',
           sessions: [
             { day: 'Sat 12 Sep', title: 'Easy Run', pace: '6:45/km', distance: '5–6km', duration: '~45–50 min' },
-            { day: 'Sun 13 Sep', title: 'Long Run: 21.1km (Full Race Distance)', pace: '6:10/km', distance: '21.1km – FULL RACE DISTANCE', hasFuel: true, duration: '~140 min (2h 20m)' },
+            { day: 'Sun 13 Sep', title: 'Long Run: 21.1km (Full Race Distance)', pace: '6:10/km', distance: '21.1km – FULL RACE DISTANCE', hasFuel: true, duration: '~130 min (2h 10m)' },
             { day: 'Mon 14 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km', duration: '~60–65 min' },
             { day: 'Tue 15 Sep', title: 'Rest Day', pace: 'Recovery', distance: 'Recovery is key! 10,000 steps optional.', isRestDay: true },
             { day: 'Wed 16 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km', duration: '~60–65 min' },
@@ -655,7 +655,7 @@
           dates: 'Sat 19 – Fri 25 Sep',
           sessions: [
             { day: 'Sat 19 Sep', title: 'Easy Run', pace: '6:45/km', distance: '4–5km', duration: '~40–45 min' },
-            { day: 'Sun 20 Sep', title: 'Long Run: 14km', pace: '6:05/km', distance: '14km', hasFuel: true, duration: '~95 min' },
+            { day: 'Sun 20 Sep', title: 'Long Run: 14km', pace: '6:05/km', distance: '14km', hasFuel: true, duration: '~85–90 min' },
             { day: 'Mon 21 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km', duration: '~60–65 min' },
             { day: 'Tue 22 Sep', title: 'Rest Day', pace: 'Recovery', distance: 'Recovery is key! 10,000 steps optional.', isRestDay: true },
             { day: 'Wed 23 Sep', title: 'Run Club', pace: '6:13–7:09/km', distance: '9km', duration: '~60–65 min' },
@@ -887,32 +887,24 @@
           '<span class="session-detail-label">5min cool-down</span> @ 6:45/km'
         ],
         'Long Run': [
-          '<span class="session-detail-label">5min easy warm-up</span> @ 6:45/km',
-          '<span class="session-detail-label">Main distance</span> @ steady easy pace (see pace/distance above)',
-          '<span class="session-detail-label">5min easy cool-down</span> @ 6:45/km'
+          '<span class="session-detail-label">Run the distance</span> @ steady easy pace (see pace/distance above) – start easy, settle in, finish strong'
         ],
         'Long Run: 14–15km': [
-          '<span class="session-detail-label">5min easy warm-up</span> @ 6:45/km',
-          '<span class="session-detail-label">Main distance</span> @ 6:05/km',
-          '<span class="session-detail-label">5min easy cool-down</span> @ 6:45/km',
+          '<span class="session-detail-label">Run the distance</span> @ 6:05/km – start easy, settle in, finish strong',
           '<hr style="margin: 8px 0; border: none; border-top: 1px solid #555;">',
           '<span class="session-detail-label">⛽ Fuelling Plan (optional practice)</span>',
           'Hydration: 150–200ml water every 15–20min',
           'Fuel: <span class="session-detail-label">1 gel at km 7–8</span> (if desired)'
         ],
         'Long Run: 14km': [
-          '<span class="session-detail-label">5min easy warm-up</span> @ 6:45/km',
-          '<span class="session-detail-label">Main distance</span> @ 6:05/km (confidence builder)',
-          '<span class="session-detail-label">5min easy cool-down</span> @ 6:45/km',
+          '<span class="session-detail-label">Run the distance</span> @ 6:05/km – this should feel easier than Week 3',
           '<hr style="margin: 8px 0; border: none; border-top: 1px solid #555;">',
           '<span class="session-detail-label">⛽ Fuelling Plan (optional – you\'ve done 21.1km!)</span>',
           'Hydration: Water as needed',
           'Fuel: Optional 1 gel if you need it – this distance is manageable without'
         ],
         'Long Run: 21.1km (Full Race Distance)': [
-          '<span class="session-detail-label">5min easy warm-up</span> @ 6:45/km',
-          '<span class="session-detail-label">Main distance</span> @ 6:10/km (LEARNING RUN – focus on fueling & pacing)',
-          '<span class="session-detail-label">5min easy cool-down</span> @ 6:45/km',
+          '<span class="session-detail-label">Run 21.1km</span> @ 6:10/km – LEARNING RUN, focus on fueling & pacing strategy',
           '<hr style="margin: 8px 0; border: none; border-top: 1px solid #555;">',
           '<span class="session-detail-label">⛽ Fuelling Plan (CRITICAL – test this!)</span>',
           '<span class="session-detail-label">Hydration:</span> Drink 150–200ml water every 15–20min (1–1.5L total)',
@@ -923,9 +915,7 @@
           'Drink water after each gel. Pre-run: eat toast/banana 2–3 hours before.'
         ],
         'Easy Run': [
-          '<span class="session-detail-label">5min easy warm-up</span> @ 6:45/km',
-          '<span class="session-detail-label">Main distance</span> @ easy pace (see pace/distance above)',
-          '<span class="session-detail-label">5min easy cool-down</span> @ 6:45/km'
+          '<span class="session-detail-label">Run at easy pace</span> @ easy pace (see pace/distance above) – just run and enjoy it'
         ],
         '🏃 RACE DAY': [
           '<span class="session-detail-label">Distance:</span> 21.1km',
