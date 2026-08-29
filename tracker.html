@@ -223,12 +223,26 @@
     
     .session.completed {
       background: #2d2d5f;
-      border-color: #10b981;
+      border: 2px solid #10b981 !important;
     }
     
     .session.completed .session-text {
       text-decoration: line-through;
       color: #b0b0b0;
+    }
+    
+    .session-checkmark {
+      display: none;
+      font-size: 48px;
+      color: #10b981;
+      font-weight: bold;
+      line-height: 1;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+    
+    .session.completed .session-checkmark {
+      display: block;
     }
     
     .session-text {
@@ -243,6 +257,22 @@
       color: #ffffff;
       text-transform: uppercase;
       letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .today-badge {
+      display: inline-block;
+      background: #FFED4E;
+      color: #1a1a3a;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      flex-shrink: 0;
     }
     
     .session-title {
@@ -318,67 +348,48 @@
       font-weight: 500;
     }
     
-    .session-note-btn {
-      display: inline-block;
-      margin-left: 8px;
-      padding: 2px 8px;
-      background: #f0f0f0;
-      border: 1px solid #d0d0d0;
-      border-radius: 3px;
-      font-size: 11px;
-      color: #666;
-      cursor: pointer;
-      transition: all 0.2s;
-      font-weight: 500;
+    .week-checkin {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: #3d3d7a;
+      border: 2px dashed #FFED4E;
+      border-radius: 8px;
     }
     
-    .session-note-btn:hover {
-      background: #e0e0e0;
-      color: #333;
+    .week-checkin-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFED4E;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
     
-    .session-note-btn.has-note {
-      background: #fff3cd;
-      border-color: #ffc107;
-      color: #856404;
+    .week-checkin-hint {
+      font-size: 12px;
+      color: #b0b0b0;
+      margin-bottom: 8px;
+      font-style: italic;
     }
     
-    .session-notes {
-      display: none;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid #555;
-    }
-    
-    .session-notes.expanded {
-      display: block;
-    }
-    
-    .session-notes textarea {
+    .week-checkin textarea {
       width: 100%;
       padding: 8px;
       font-size: 13px;
       font-family: inherit;
-      border: 1px solid #d0d0d0;
+      border: 1px solid #555;
       border-radius: 4px;
       resize: vertical;
-      min-height: 60px;
+      min-height: 80px;
       box-sizing: border-box;
-      background: #ffffff;
-      color: #1a1a1a;
+      background: #2d2d5f;
+      color: #e0e0e0;
     }
     
-    .session-notes textarea:focus {
+    .week-checkin textarea:focus {
       outline: none;
       border-color: #FFED4E;
       box-shadow: 0 0 0 2px rgba(255, 237, 74, 0.2);
-    }
-    
-    .session-notes-hint {
-      font-size: 11px;
-      color: #999;
-      margin-top: 6px;
-      font-style: italic;
     }
     
     .actions {
@@ -454,7 +465,7 @@
   <div class="container">
     <div class="header">
       <img src="mcr-half-logo.png" alt="MCR Half Logo" class="header-logo">
-      <h1>Asics MCR Half 🏃</h1>
+      <h1>Rick's Training Plan</h1>
       <p>Target: sub-2:00 finish • Sunday 4 October 2026</p>
     </div>
     
@@ -682,28 +693,26 @@
       }
     }
     
-    function getNotes(weekIdx, sessionIdx) {
+    function getWeeklyNote(weekIdx) {
       try {
-        const notesData = JSON.parse(localStorage.getItem('rick-hm-notes-2026') || '{}');
-        const key = `${weekIdx}-${sessionIdx}`;
-        return notesData[key] || '';
+        const notesData = JSON.parse(localStorage.getItem('rick-hm-weekly-notes-2026') || '{}');
+        return notesData[weekIdx] || '';
       } catch (e) {
         return '';
       }
     }
     
-    function saveNote(weekIdx, sessionIdx, noteText) {
+    function saveWeeklyNote(weekIdx, noteText) {
       try {
-        const notesData = JSON.parse(localStorage.getItem('rick-hm-notes-2026') || '{}');
-        const key = `${weekIdx}-${sessionIdx}`;
+        const notesData = JSON.parse(localStorage.getItem('rick-hm-weekly-notes-2026') || '{}');
         if (noteText.trim()) {
-          notesData[key] = noteText;
+          notesData[weekIdx] = noteText;
         } else {
-          delete notesData[key];
+          delete notesData[weekIdx];
         }
-        localStorage.setItem('rick-hm-notes-2026', JSON.stringify(notesData));
+        localStorage.setItem('rick-hm-weekly-notes-2026', JSON.stringify(notesData));
       } catch (e) {
-        console.error('Failed to save note', e);
+        console.error('Failed to save weekly note', e);
       }
     }
     
@@ -915,18 +924,22 @@
               </div>`
             : '';
           
-          const existingNote = getNotes(weekIdx, sessionIdx);
-          const noteBtn = `<button class="session-note-btn${existingNote ? ' has-note' : ''}">📝 Note</button>`;
+          // Check if this session is today
+          const today = new Date();
+          const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+          const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+          const todayStr = `${dayNames[today.getDay()]} ${today.getDate()} ${monthNames[today.getMonth()]}`;
+          const isToday = session.day === todayStr;
+          
+          const dayHTML = isToday 
+            ? `<div class="session-day">${session.day}<span class="today-badge">Today</span></div>`
+            : `<div class="session-day">${session.day}</div>`;
           
           textEl.innerHTML = `
-            <div class="session-day">${session.day}</div>
+            ${dayHTML}
             ${titleHTML}
-            <div class="session-pace">${session.pace} • ${session.distance}${!session.isRestDay ? noteBtn : ''}</div>
+            <div class="session-pace">${session.pace} • ${session.distance}</div>
             ${detailsHTML}
-            <div class="session-notes">
-              <textarea placeholder="e.g., Pace: 5:50/km | RPE: 7/10 | Legs felt strong, good recovery"></textarea>
-              <div class="session-notes-hint">Track actual pace, effort (RPE 1–10), and how you felt</div>
-            </div>
           `;
           
           // Add click handler for details toggle
@@ -942,47 +955,39 @@
             };
           }
           
-          // Add note handler
-          if (!session.isRestDay) {
-            const noteBtn = textEl.querySelector('.session-note-btn');
-            const notesDiv = textEl.querySelector('.session-notes');
-            const textarea = textEl.querySelector('.session-notes textarea');
-            
-            // Load existing note
-            textarea.value = existingNote;
-            
-            // Toggle notes on button click
-            noteBtn.onclick = (e) => {
-              e.preventDefault();
-              notesDiv.classList.toggle('expanded');
-              if (notesDiv.classList.contains('expanded')) {
-                textarea.focus();
-              }
-            };
-            
-            // Save note on blur or Enter
-            textarea.onblur = () => {
-              saveNote(weekIdx, sessionIdx, textarea.value);
-              if (textarea.value.trim()) {
-                noteBtn.classList.add('has-note');
-              } else {
-                noteBtn.classList.remove('has-note');
-              }
-            };
-            
-            textarea.onkeydown = (e) => {
-              if (e.key === 'Enter' && e.ctrlKey) {
-                textarea.blur();
-              }
-            };
-          }
-          
           sessionEl.appendChild(cb);
           sessionEl.appendChild(textEl);
+          
+          // Add checkmark
+          const checkmarkEl = document.createElement('div');
+          checkmarkEl.className = 'session-checkmark';
+          checkmarkEl.innerHTML = '✓';
+          sessionEl.appendChild(checkmarkEl);
+          
           sessionsEl.appendChild(sessionEl);
         });
         
         weekEl.appendChild(sessionsEl);
+        
+        // Add weekly check-in
+        const checkinEl = document.createElement('div');
+        checkinEl.className = 'week-checkin';
+        const existingNote = getWeeklyNote(weekIdx);
+        checkinEl.innerHTML = `
+          <div class="week-checkin-title">Week ${week.week} Check-in</div>
+          <div class="week-checkin-hint">Optional chance to review and record your thoughts on the week's progress.</div>
+          <textarea placeholder="How did the week go? Any highlights, challenges, or adjustments needed?"></textarea>
+        `;
+        
+        const textarea = checkinEl.querySelector('textarea');
+        textarea.value = existingNote;
+        
+        // Save on blur
+        textarea.onblur = () => {
+          saveWeeklyNote(weekIdx, textarea.value);
+        };
+        
+        weekEl.appendChild(checkinEl);
         container.appendChild(weekEl);
       });
     }
